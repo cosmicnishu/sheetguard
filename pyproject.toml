@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sheetguard"
+version = "0.1.0"
+description = "A lightweight local data-quality checker for CSV and Excel files"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = ["pandas>=2.0"]
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1"]
+dev = ["pytest>=7.0", "openpyxl>=3.1"]
+
+[project.scripts]
+sheetguard = "sheetguard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sheetguard*"]
